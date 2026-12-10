@@ -1,0 +1,65 @@
+{
+  "id": "openrouter-extractions.extractions_pdf",
+  "provider": "openrouter-extractions",
+  "feature": "extractions_pdf",
+  "description": "File-only PDF DocumentPart -> POST /api/alpha/extractions with state omitted and top-level assets map",
+  "base_url": "https://openrouter.ai",
+  "request": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "scaledown/extract",
+      "fields": {
+        "invoice_number": {
+          "type": "text"
+        }
+      },
+      "assets": {
+        "<lm15-asset-1>": {
+          "type": "document",
+          "format": "pdf",
+          "data_base64": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2MSA+PgpzdHJlYW0KQlQgL0YxIDE4IFRmIDcyIDcyMCBUZCAoSW52b2ljZSBJTlYtNzc0NCBUb3RhbCA0MjAuMDApIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzUxIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDIxCiUlRU9GCg=="
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": 200
+  },
+  "pinned_body": "2026-12-10T09-57-28Z.txt",
+  "provenance": {
+    "source": "live-capture",
+    "date": "2026-12-10",
+    "evidence": "openrouter.ai 2026-12-10T09-57-28Z, scaledown/extract, HTTP 200; verbatim body at bodies/openrouter-extractions.extractions_pdf/2026-12-10T09-57-28Z.txt; changes/2026-12-10-openrouter-extractions.md",
+    "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T09-57-28Z-e34fbb284e5ad97a1272d966d024a80a.json"
+  },
+  "canonical_request": {
+    "model": "scaledown/extract",
+    "messages": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "type": "document",
+            "media_type": "application/pdf",
+            "data": "JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIgNzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4gPj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCA2MSA+PgpzdHJlYW0KQlQgL0YxIDE4IFRmIDcyIDcyMCBUZCAoSW52b2ljZSBJTlYtNzc0NCBUb3RhbCA0MjAuMDApIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhyZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAwMzUxIDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDIxCiUlRU9GCg=="
+          }
+        ]
+      }
+    ],
+    "config": {
+      "extensions": {
+        "fields": {
+          "invoice_number": {
+            "type": "text"
+          }
+        }
+      }
+    }
+  }
+}

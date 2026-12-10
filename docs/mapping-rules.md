@@ -1261,6 +1261,11 @@ included), the other counters are parts of one of the two, and
    (Realtime spells the details `*_token_details`). Rule 3 applies.
 8. **TypeSafe.** `input_tokens` and `output_tokens` as sent; the wire
    reports nothing else.
+9. **OpenRouter Extractions.** `input_tokens` and `output_tokens` as sent,
+   settled through rule 3 (`total_tokens` checked if present, otherwise
+   absent/computed from exact sum); `provider_data["openrouter-extractions"]`
+   keeps the verbatim usage object (`state_tokens`, `image_tokens`,
+   `schema_tokens`, `passes`, `cost`).
 
 Evidence (all in the corpus; counts are recorded usage objects):
 
@@ -1614,6 +1619,30 @@ replay (every golden in four dialects), and the live cases
 `deepseek.foreign_reasoning_history`, `deepseek.empty_message_history`,
 `moonshotai.empty_text_history` and
 `moonshotai-responses.empty_text_history`.
+
+## MAP-25 — OpenRouter Extractions (`openrouter-extractions`, `POST /api/alpha/extractions`)
+
+**Drafted 2026-12-10** (`changes/2026-12-10-openrouter-extractions.md`, DRAFT pending maintainer ratification).
+
+OpenRouter's typed-field extraction models speak a distinct JSON wire at `POST /api/alpha/extractions` (model catalog at `GET /api/v1/models?endpoints=/api/alpha/extractions`). Per `playbooks/provider.md` §4 it is its own provider and dialect (`openrouter-extractions`), sharing `OPENROUTER_API_KEY`.
+
+1. **Single user message.** `Request.messages` must contain exactly one `user` message; `system`, multi-turn histories, `tools`, `tool_choice`, `response_format`, and `stream=true` are refused before sending.
+2. **State and assets.**
+   - `TextPart` and `DataPart` (rendered via `data_part_text`, compact canonical JSON, `spec/types.md`) build `state`. Multiple text/data chunks without an intervening asset join with `"\n"`; an inline asset placeholder is placed where the part appears.
+   - Inline `ImagePart` (`image/png`, `image/jpeg`, `image/jpg`, `image/webp`) and `DocumentPart` (`application/pdf`) become entries in top-level `assets` (`{"type": "image"|"document", "format": "png"|"jpeg"|"webp"|"pdf", "data_base64": <raw base64>}`), normalizing `data:` URI prefixes and whitespace per INV-012. `ImagePart.detail` is ignored (no wire slot, matching TypeSafe).
+   - Asset keys are deterministic `<lm15-asset-N>` (starting at 1). If any user text chunk already contains `<lm15-asset-N>`, `N` increments until unused so untrusted document text cannot collide with or inject asset placeholders.
+   - When the user message contains only media assets and no text/data chunks, `state` is omitted (OpenRouter file-only mode, receipted by `openrouter-extractions.extractions_pdf`).
+   - Remote URLs, `file_id`, unsupported MIME types, audio, video, and binary parts are refused with `feature = "messages[0].parts[<i>]"`.
+3. **Request config and extensions.**
+   - `config.extensions["fields"]` (non-empty object of field specs) is required; missing or empty refuses `config.extensions.fields`. Allowed extra extension keys are `reference_date`, `provider`, `session_id`, and `trace`; unknown keys refuse `config.extensions`.
+   - `Config.user_id` maps to wire `"user"` (INV-049; `"user"` is not accepted as a duplicate extension key).
+   - Sampling hints (`temperature`, `top_p`, `top_k`, `seed`, `stop`, `frequency_penalty`, `presence_penalty`) are adapted via MAP-13 `dropped` (canonical JSON `asked` values, never language reprs). `Config.probabilities="required"` refuses `config.probabilities` (MAP-14 / MAP-13 4(b)); `"if_available"` records `dropped`. Non-sampling/contractual knobs refuse with `config.<field>` naming their MAP-13 condition: `store` and `max_tokens` (4(d), privacy/cost; live-probed HTTP 400 `Unrecognized key: "max_tokens"` on 2026-12-10), `cache`/`logprobs`/`service_tier`/`tool_choice`/`response_format` (4(b), program depends on it), and `reasoning` (4(c), no sensible adaptation).
+4. **Response and `provider_data`.**
+   - Every requested field must appear in `answers` as an object with a `type` matching the requested field's `type` (or non-empty string if unspecified) and a required `"value"` key; missing/extra/mismatched fields raise `ProviderError`.
+   - `Response.message` holds one assistant `DataPart(value={field: answer["value"]})`.
+   - `truncated: true` maps to `finish_reason = "length"`; `false` or absent maps to `"stop"`; non-boolean `truncated` raises `ProviderError`.
+   - `Response.provider_data` preserves the verbatim wire body under `"openrouter-extractions"` (MAP-19 rule 1 / `spec/vocabularies.md`). No cross-provider `"extractions"` envelope is minted until a multi-provider design pass (`playbooks/design-pass.md`) settles one.
+5. **Errors.** `normalize_error` checks MAP-18 (`is_pinned_auth_failure`) and MAP-15 (`is_pinned_model_not_found`, including `code="400", prefix="Model ", suffix=" does not exist"`, receipted 2026-12-10), then delegates to `map_http_error` with AUTH-1 credential provenance (`_with_login_hint`).
 
 ---
 

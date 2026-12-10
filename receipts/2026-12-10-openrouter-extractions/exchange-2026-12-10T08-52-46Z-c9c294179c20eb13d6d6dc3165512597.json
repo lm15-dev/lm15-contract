@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-10T08-52-46Z",
+  "provider": "openrouter-extractions",
+  "status": 200,
+  "model": "cloudflare/clairic",
+  "sent": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "cloudflare/clairic",
+      "fields": {
+        "invoice_number": {
+          "type": "text"
+        },
+        "total": {
+          "type": "number",
+          "decimals": 2,
+          "unit": "USD"
+        },
+        "issue_date": {
+          "type": "date"
+        },
+        "payment_term": {
+          "type": "duration",
+          "unit": "days"
+        },
+        "contacts": {
+          "type": "list",
+          "items": "text"
+        },
+        "po_number": {
+          "type": "text",
+          "instructions": "Purchase order number"
+        }
+      },
+      "state": "Invoice INV-2291 issued 2026-09-02, due in 30 days. Contacts: Dana Ruiz, Priya Shah. Total $1080.50.",
+      "reference_date": "2026-10-28"
+    }
+  },
+  "request_sha256": "c9c294179c20eb13d6d6dc31655125975197796e9af460d4505c6f2c60ed74f1",
+  "request_hash_format": "sha256 of UTF-8 compact JSON: method,url,headers (ordered pairs),body_b64; unredacted transport input",
+  "response_sha256": "0f9c4421996a7bbe06b929e969356597d4c0d5c65c0784894dccd54ce113119f",
+  "response_bytes": 1094,
+  "note": "sent is redacted; request hash cannot be reconstructed from it; body/model may be absent on account surfaces"
+}

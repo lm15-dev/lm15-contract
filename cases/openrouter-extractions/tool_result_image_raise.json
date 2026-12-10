@@ -1,0 +1,89 @@
+{
+  "id": "openrouter-extractions.tool_result_image_raise",
+  "provider": "openrouter-extractions",
+  "feature": "tool_result_image_raise",
+  "description": "MAP-10 cell for openrouter-extractions: /api/alpha/extractions has no tools, so tool results carrying images are refused before sending.",
+  "expect_lm15": {
+    "raises": {
+      "op": "build_request",
+      "type": "UnsupportedFeatureError",
+      "code": "unsupported_feature",
+      "feature": "tools"
+    }
+  },
+  "provenance": {
+    "source": "hand-authored",
+    "date": "2026-12-10",
+    "evidence": "changes/2026-12-10-openrouter-extractions.md (MAP-10/MAP-13: no tools slot on /api/alpha/extractions)"
+  },
+  "canonical_request": {
+    "model": "cloudflare/clairic",
+    "messages": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Inspect panel A."
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "parts": [
+          {
+            "type": "tool_call",
+            "id": "call_1",
+            "name": "fetch_panel",
+            "input": {
+              "label": "A"
+            }
+          }
+        ]
+      },
+      {
+        "role": "tool",
+        "parts": [
+          {
+            "type": "tool_result",
+            "id": "call_1",
+            "content": [
+              {
+                "type": "image",
+                "media_type": "image/png",
+                "data": "iVBORw0KGgo="
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "name": "fetch_panel",
+        "description": "Retrieve a visual panel.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label"
+          ]
+        }
+      }
+    ],
+    "config": {
+      "extensions": {
+        "fields": {
+          "panel": {
+            "type": "text"
+          }
+        }
+      }
+    }
+  }
+}

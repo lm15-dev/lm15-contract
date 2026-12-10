@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-10T08-53-04Z",
+  "provider": "openrouter-extractions",
+  "status": 401,
+  "model": "perplexity/pplx-decider-v1.3:free",
+  "sent": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "perplexity/pplx-decider-v1.3:free",
+      "fields": {
+        "issue_date": {
+          "type": "date"
+        }
+      },
+      "state": "Invoice INV-2291 issued 2026-09-02, due in 30 days. Contacts: Dana Ruiz, Priya Shah. Total $1080.50."
+    }
+  },
+  "request_sha256": "68beffc9a749439863ca7df1646aa667dcdb3de96721877cb5f7a673f3bab7b7",
+  "request_hash_format": "sha256 of UTF-8 compact JSON: method,url,headers (ordered pairs),body_b64; unredacted transport input",
+  "response_sha256": "6faf1b143addca514302d08060df34ba407457f06d73add7ca78af04a158c8f9",
+  "response_bytes": 50,
+  "note": "sent is redacted; request hash cannot be reconstructed from it; body/model may be absent on account surfaces"
+}

@@ -1,0 +1,100 @@
+{
+  "id": "openrouter-extractions.extractions_text",
+  "provider": "openrouter-extractions",
+  "feature": "extractions_text",
+  "description": "Typed-field extraction (text, number, date, duration, list, null) from single user text part -> POST /api/alpha/extractions; answers -> DataPart + provider_data['openrouter-extractions']",
+  "base_url": "https://openrouter.ai",
+  "request": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "cloudflare/clairic",
+      "fields": {
+        "invoice_number": {
+          "type": "text"
+        },
+        "total": {
+          "type": "number",
+          "decimals": 2,
+          "unit": "USD"
+        },
+        "issue_date": {
+          "type": "date"
+        },
+        "payment_term": {
+          "type": "duration",
+          "unit": "days"
+        },
+        "contacts": {
+          "type": "list",
+          "items": "text"
+        },
+        "po_number": {
+          "type": "text",
+          "instructions": "Purchase order number"
+        }
+      },
+      "state": "Invoice INV-2291 issued 2026-09-02, due in 30 days. Contacts: Dana Ruiz, Priya Shah. Total $1080.50.",
+      "reference_date": "2026-10-28"
+    }
+  },
+  "expect": {
+    "status": 200
+  },
+  "pinned_body": "2026-12-10T08-52-46Z.txt",
+  "provenance": {
+    "source": "live-capture",
+    "date": "2026-12-10",
+    "evidence": "openrouter.ai 2026-12-10T08-52-46Z, cloudflare/clairic, HTTP 200; verbatim body at bodies/openrouter-extractions.extractions_text/2026-12-10T08-52-46Z.txt; changes/2026-12-10-openrouter-extractions.md",
+    "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-52-46Z-c9c294179c20eb13d6d6dc3165512597.json"
+  },
+  "canonical_request": {
+    "model": "cloudflare/clairic",
+    "messages": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Invoice INV-2291 issued 2026-09-02, due in 30 days. Contacts: Dana Ruiz, Priya Shah. Total $1080.50."
+          }
+        ]
+      }
+    ],
+    "config": {
+      "extensions": {
+        "fields": {
+          "invoice_number": {
+            "type": "text"
+          },
+          "total": {
+            "type": "number",
+            "decimals": 2,
+            "unit": "USD"
+          },
+          "issue_date": {
+            "type": "date"
+          },
+          "payment_term": {
+            "type": "duration",
+            "unit": "days"
+          },
+          "contacts": {
+            "type": "list",
+            "items": "text"
+          },
+          "po_number": {
+            "type": "text",
+            "instructions": "Purchase order number"
+          }
+        },
+        "reference_date": "2026-10-28"
+      }
+    }
+  }
+}
