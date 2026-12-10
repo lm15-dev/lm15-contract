@@ -266,8 +266,12 @@ around it. In an `assistant` message it is the answer to a
 `json_schema` request whose schema declares at least one judgment
 (MAP-14) — a bounding box counts, and its entry in `value` is the
 `{top, bottom, left, right}` object with no `probabilities` entry
-(changes/2026-10-15-bounding-box.md); a `json_schema` request without
-judgments still answers with a `TextPart`, unchanged.
+(changes/2026-10-15-bounding-box.md) — or the answer to an
+`openrouter-extractions` request (`config.extensions["fields"]`,
+changes/2026-12-10-openrouter-extractions.md), where `value` holds
+`{field_name: extracted_value}` with no `probabilities` entry; a
+`json_schema` request without judgments still answers with a `TextPart`,
+unchanged.
 
 ## Messages
 

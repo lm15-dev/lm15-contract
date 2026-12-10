@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-10T08-52-48Z",
+  "provider": "openrouter-extractions",
+  "status": 200,
+  "model": "cloudflare/clairic",
+  "sent": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "cloudflare/clairic",
+      "fields": {
+        "invoice_number": {
+          "type": "text"
+        }
+      },
+      "state": "Read invoice INV-99 from note. Photo attached: <lm15-asset-1>",
+      "assets": {
+        "<lm15-asset-1>": {
+          "type": "image",
+          "format": "png",
+          "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAD0lEQVR4nGP4jwMwDC0JALoev0Ewkwr8AAAAAElFTkSuQmCC"
+        }
+      }
+    }
+  },
+  "request_sha256": "73e9c553d7759e9f5443558d7978a12ccaa4551b8b7f4210997b1515ea225749",
+  "request_hash_format": "sha256 of UTF-8 compact JSON: method,url,headers (ordered pairs),body_b64; unredacted transport input",
+  "response_sha256": "b1f335932a602ae6c089ea03953292bb531dd750d46419a7ab68943df7032e0b",
+  "response_bytes": 399,
+  "note": "sent is redacted; request hash cannot be reconstructed from it; body/model may be absent on account surfaces"
+}

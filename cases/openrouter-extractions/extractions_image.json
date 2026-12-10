@@ -1,0 +1,70 @@
+{
+  "id": "openrouter-extractions.extractions_image",
+  "provider": "openrouter-extractions",
+  "feature": "extractions_image",
+  "description": "Mixed text + PNG ImagePart -> deterministic <lm15-asset-1> reference in state and top-level assets map on POST /api/alpha/extractions",
+  "base_url": "https://openrouter.ai",
+  "request": {
+    "method": "POST",
+    "url": "https://openrouter.ai/api/alpha/extractions",
+    "params": {},
+    "headers": {
+      "content-type": "application/json",
+      "authorization": "Bearer $OPENROUTER_API_KEY"
+    },
+    "body": {
+      "model": "cloudflare/clairic",
+      "fields": {
+        "invoice_number": {
+          "type": "text"
+        }
+      },
+      "state": "Read invoice INV-99 from note. Photo attached: <lm15-asset-1>",
+      "assets": {
+        "<lm15-asset-1>": {
+          "type": "image",
+          "format": "png",
+          "data_base64": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAD0lEQVR4nGP4jwMwDC0JALoev0Ewkwr8AAAAAElFTkSuQmCC"
+        }
+      }
+    }
+  },
+  "expect": {
+    "status": 200
+  },
+  "pinned_body": "2026-12-10T08-52-48Z.txt",
+  "provenance": {
+    "source": "live-capture",
+    "date": "2026-12-10",
+    "evidence": "openrouter.ai 2026-12-10T08-52-48Z, cloudflare/clairic, HTTP 200; verbatim body at bodies/openrouter-extractions.extractions_image/2026-12-10T08-52-48Z.txt; changes/2026-12-10-openrouter-extractions.md",
+    "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-52-48Z-73e9c553d7759e9f5443558d7978a12c.json"
+  },
+  "canonical_request": {
+    "model": "cloudflare/clairic",
+    "messages": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Read invoice INV-99 from note. Photo attached: "
+          },
+          {
+            "type": "image",
+            "media_type": "image/png",
+            "data": "iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAD0lEQVR4nGP4jwMwDC0JALoev0Ewkwr8AAAAAElFTkSuQmCC"
+          }
+        ]
+      }
+    ],
+    "config": {
+      "extensions": {
+        "fields": {
+          "invoice_number": {
+            "type": "text"
+          }
+        }
+      }
+    }
+  }
+}

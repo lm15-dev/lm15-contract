@@ -1,0 +1,105 @@
+{
+  "provenance": {
+    "source": "live-capture",
+    "date": "2026-12-10",
+    "evidence": "openrouter.ai /api/alpha/extractions error envelopes captured verbatim 2026-12-10; receipts/2026-12-10-openrouter-extractions/"
+  },
+  "cases": [
+    {
+      "id": "openrouter-extractions.unsupported_field_type",
+      "provider": "openrouter-extractions",
+      "status": 400,
+      "body": {
+        "error": {
+          "message": "Perplexity returns text spans only; field \"issue_date\" is a date",
+          "code": 400
+        }
+      },
+      "expected": {
+        "class": "InvalidRequestError",
+        "code": "invalid_request",
+        "provider": "openrouter-extractions",
+        "provider_code": "400",
+        "status": 400
+      },
+      "provenance": {
+        "source": "live-capture",
+        "date": "2026-12-10",
+        "evidence": "openrouter.ai HTTP 400 verbatim 2026-12-10T08-53-03Z; receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-03Z-7e3c0d28f53b22126af1f43c6732474d.json; changes/2026-12-10-openrouter-extractions.md",
+        "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-03Z-7e3c0d28f53b22126af1f43c6732474d.json"
+      }
+    },
+    {
+      "id": "openrouter-extractions.clairic_null_threshold",
+      "provider": "openrouter-extractions",
+      "status": 422,
+      "body": {
+        "error": {
+          "message": "AiError: AiError: field po_number: unknown options ['null_threshold']",
+          "code": 422
+        }
+      },
+      "expected": {
+        "class": "InvalidRequestError",
+        "code": "invalid_request",
+        "provider": "openrouter-extractions",
+        "provider_code": "422",
+        "status": 422
+      },
+      "provenance": {
+        "source": "live-capture",
+        "date": "2026-12-10",
+        "evidence": "openrouter.ai HTTP 422 verbatim 2026-12-10T08-53-03Z; receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-03Z-4bb2876533a2ef609227d0290a2852bd.json; changes/2026-12-10-openrouter-extractions.md",
+        "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-03Z-4bb2876533a2ef609227d0290a2852bd.json"
+      }
+    },
+    {
+      "id": "openrouter-extractions.unauthenticated",
+      "provider": "openrouter-extractions",
+      "status": 401,
+      "body": {
+        "error": {
+          "message": "User not found.",
+          "code": 401
+        }
+      },
+      "expected": {
+        "class": "AuthError",
+        "code": "auth",
+        "provider": "openrouter-extractions",
+        "provider_code": "401",
+        "status": 401
+      },
+      "provenance": {
+        "source": "live-capture",
+        "date": "2026-12-10",
+        "evidence": "openrouter.ai HTTP 401 verbatim 2026-12-10T08-53-04Z; receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-04Z-68beffc9a749439863ca7df1646aa667.json; changes/2026-12-10-openrouter-extractions.md",
+        "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T08-53-04Z-68beffc9a749439863ca7df1646aa667.json"
+      }
+    },
+    {
+      "id": "openrouter-extractions.model_not_found",
+      "provider": "openrouter-extractions",
+      "status": 400,
+      "body": {
+        "error": {
+          "message": "Model nonexistent/model does not exist",
+          "code": 400
+        }
+      },
+      "expected": {
+        "class": "UnsupportedModelError",
+        "code": "unsupported_model",
+        "provider": "openrouter-extractions",
+        "provider_code": "400",
+        "status": 400
+      },
+      "provenance": {
+        "source": "live-capture",
+        "date": "2026-12-10",
+        "evidence": "openrouter.ai HTTP 400 verbatim 2026-12-10T09-57-42Z; receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T09-57-42Z-0b7c65bc9576b4d9506f09f44a4681d1.json; changes/2026-12-10-openrouter-extractions.md",
+        "exchange": "receipts/2026-12-10-openrouter-extractions/exchange-2026-12-10T09-57-42Z-0b7c65bc9576b4d9506f09f44a4681d1.json"
+      }
+    }
+  ]
+}

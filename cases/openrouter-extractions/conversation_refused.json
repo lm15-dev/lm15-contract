@@ -1,0 +1,44 @@
+{
+  "id": "openrouter-extractions.conversation_refused",
+  "provider": "openrouter-extractions",
+  "feature": "extractions",
+  "description": "Multi-turn messages -> refuse: /api/alpha/extractions takes one user state message",
+  "expect_lm15": {
+    "raises": {
+      "op": "build_request",
+      "type": "UnsupportedFeatureError",
+      "code": "unsupported_feature",
+      "feature": "messages"
+    }
+  },
+  "provenance": {
+    "source": "hand-authored",
+    "date": "2026-12-10",
+    "evidence": "changes/2026-12-10-openrouter-extractions.md (single user message only)"
+  },
+  "canonical_request": {
+    "model": "cloudflare/clairic",
+    "messages": [
+      {
+        "role": "user",
+        "parts": [{"type": "text", "text": "Invoice INV-1"}]
+      },
+      {
+        "role": "assistant",
+        "parts": [{"type": "text", "text": "Noted."}]
+      }
+    ],
+    "config": {
+      "extensions": {
+        "fields": {
+          "invoice_number": {"type": "text"}
+        }
+      }
+    }
+  },
+  "canonical_request_provenance": {
+    "source": "hand-authored",
+    "date": "2026-12-10",
+    "evidence": "authored with the case; changes/2026-12-10-openrouter-extractions.md"
+  }
+}
