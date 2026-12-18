@@ -37,6 +37,7 @@ Rules:
 | `2026-11-07-anthropic-thinking-display/` | `changes/2026-11-07-anthropic-thinking-display.md` (MAP-7 rule 7 amended: thinking text with and without `display: "summarized"` on 14 Claude models, `thinking` absent and `disabled` on Claude 5, the three case exchanges, and Anthropic's thinking page as fetched that day) |
 | `2026-11-05-stream-final-copy/` | `changes/2026-11-05-stream-final-copy.md` (MAP-20: parallel tool calls streamed on seven doors, the Codex text, single-call and reasoning-summary streams, a Meta stream cut short by the output limit; one folder per door, exchange receipts with the hashes of the bytes as received; the OpenAI body is an in-stream `insufficient_quota` failure) |
 | `2026-10-02-tool-description/` | `changes/2026-10-02-tool-description-absent.md` (MAP-17: `null` vs absent tool description on 11 HTTP wires and both live sessions, then the six `tool_no_description` captures; `SUMMARY-probe-2026-10-02T21-08-08Z.json` misreads Gemini Live, corrected by the rerun, see the entry) |
+| `2026-12-18-openai-responses-strict-tools/` | `changes/2026-12-18-openai-responses-strict-tools.md` (issue #13: Azure OpenAI Responses `gpt-6.3-astra` probe comparing omitted `strict` vs `"strict": false` on a function tool with optional parameters, plus `probe.py`) |
 
 History: these folders lived in `lm15-dev/curl-fixtures/` (seven of them
 never committed there) and `lm15-dev/model-listings/` (no repository) until

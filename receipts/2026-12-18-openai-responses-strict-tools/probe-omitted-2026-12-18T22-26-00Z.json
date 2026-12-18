@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-12-18T22-26-00Z",
+  "label": "omitted",
+  "provider": "azure",
+  "model": "gpt-6.3-astra",
+  "url": "https://<resource>.openai.azure.com/openai/v1/responses",
+  "method": "POST",
+  "authentication": "api-key (redacted)",
+  "request": {
+    "model": "gpt-6.3-astra",
+    "input": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "List all available items."
+          }
+        ]
+      }
+    ],
+    "stream": false,
+    "tools": [
+      {
+        "type": "function",
+        "name": "list_items",
+        "description": "List items. Omit cursor on the first page.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "default": 50
+            },
+            "cursor": {
+              "type": "string",
+              "description": "Pagination cursor. Omit to get the first page."
+            }
+          },
+          "required": []
+        }
+      }
+    ]
+  },
+  "request_sha256": "f0cea87ec6b1045a65bd90e589c548f6057669cb68d32ae0093782d5367a6d87",
+  "status": 200,
+  "response_sha256": "1f4e2b0414e2127d35f9fd6c861f6e9d4655f4d0cafc2e2bb2134e8163d1b5e2",
+  "echoed_tool": {
+    "type": "function",
+    "description": "List items. Omit cursor on the first page.",
+    "name": "list_items",
+    "output_schema": null,
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "default": 50
+        },
+        "cursor": {
+          "type": "string",
+          "description": "Pagination cursor. Omit to get the first page."
+        }
+      },
+      "required": [
+        "limit",
+        "cursor"
+      ],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  "output": [
+    {
+      "id": "fc_0e5a7961863a2f50006b25b2f9345887d1bee59d0411bd323b",
+      "type": "function_call",
+      "status": "completed",
+      "arguments": "{\"limit\":50,\"cursor\":\"\"}",
+      "call_id": "call_jGMl7HGWxaM1Q0UtuLMLiB8f",
+      "name": "list_items"
+    }
+  ],
+  "response_body": "{\n  \"id\": \"resp_0e5a7961863a2f50006b25b2f80db487d1ba056f7de6386b92\",\n  \"object\": \"response\",\n  \"created_at\": 1797632760,\n  \"status\": \"completed\",\n  \"access_programs\": {\n    \"cyber\": \"standard\"\n  },\n  \"background\": false,\n  \"completed_at\": 1797632761,\n  \"content_filters\": [\n    {\n      \"blocked\": false,\n      \"source_type\": \"prompt\",\n      \"content_filter_raw\": [],\n      \"content_filter_results\": {\n        \"hate\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"sexual\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"violence\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"self_harm\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"jailbreak\": {\n          \"detected\": false,\n          \"filtered\": false\n        }\n      },\n      \"content_filter_offsets\": {\n        \"start_offset\": 0,\n        \"end_offset\": 58,\n        \"check_offset\": 0\n      }\n    },\n    {\n      \"blocked\": false,\n      \"source_type\": \"completion\",\n      \"content_filter_raw\": [],\n      \"content_filter_results\": {\n        \"protected_material_text\": {\n          \"detected\": false,\n          \"filtered\": false\n        },\n        \"protected_material_code\": {\n          \"detected\": false,\n          \"filtered\": false\n        },\n        \"hate\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"sexual\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"violence\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        },\n        \"self_harm\": {\n          \"filtered\": false,\n          \"severity\": \"safe\"\n        }\n      },\n      \"content_filter_offsets\": {\n        \"start_offset\": 0,\n        \"end_offset\": 24,\n        \"check_offset\": 0\n      }\n    }\n  ],\n  \"error\": null,\n  \"frequency_penalty\": 0.0,\n  \"image\": {\n    \"context_compression\": \"disabled\"\n  },\n  \"incomplete_details\": null,\n  \"input_transformations\": [],\n  \"instructions\": null,\n  \"max_output_tokens\": null,\n  \"max_tool_calls\": null,\n  \"model\": \"gpt-6.3-astra\",\n  \"moderation\": null,\n  \"output\": [\n    {\n      \"id\": \"fc_0e5a7961863a2f50006b25b2f9345887d1bee59d0411bd323b\",\n      \"type\": \"function_call\",\n      \"status\": \"completed\",\n      \"arguments\": \"{\\\"limit\\\":50,\\\"cursor\\\":\\\"\\\"}\",\n      \"call_id\": \"call_jGMl7HGWxaM1Q0UtuLMLiB8f\",\n      \"name\": \"list_items\"\n    }\n  ],\n  \"parallel_tool_calls\": true,\n  \"presence_penalty\": 0.0,\n  \"previous_response_id\": null,\n  \"prompt_cache_key\": null,\n  \"prompt_cache_retention\": \"24h\",\n  \"reasoning\": {\n    \"context\": \"all_turns\",\n    \"effort\": \"medium\",\n    \"mode\": \"standard\",\n    \"summary\": null\n  },\n  \"safety_identifier\": null,\n  \"service_tier\": \"default\",\n  \"store\": true,\n  \"temperature\": 1.0,\n  \"text\": {\n    \"format\": {\n      \"type\": \"text\"\n    },\n    \"verbosity\": \"medium\"\n  },\n  \"tool_choice\": \"auto\",\n  \"tool_usage\": {\n    \"image_gen\": {\n      \"input_tokens\": 0,\n      \"input_tokens_details\": {\n        \"image_tokens\": 0,\n        \"text_tokens\": 0\n      },\n      \"output_tokens\": 0,\n      \"output_tokens_details\": {\n        \"image_tokens\": 0,\n        \"text_tokens\": 0\n      },\n      \"total_tokens\": 0\n    },\n    \"web_search\": {\n      \"num_requests\": 0\n    }\n  },\n  \"tools\": [\n    {\n      \"type\": \"function\",\n      \"description\": \"List items. Omit cursor on the first page.\",\n      \"name\": \"list_items\",\n      \"output_schema\": null,\n      \"parameters\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"limit\": {\n            \"type\": \"integer\",\n            \"default\": 50\n          },\n          \"cursor\": {\n            \"type\": \"string\",\n            \"description\": \"Pagination cursor. Omit to get the first page.\"\n          }\n        },\n        \"required\": [\n          \"limit\",\n          \"cursor\"\n        ],\n        \"additionalProperties\": false\n      },\n      \"strict\": true\n    }\n  ],\n  \"top_logprobs\": 0,\n  \"top_p\": 1.0,\n  \"truncation\": \"disabled\",\n  \"usage\": {\n    \"input_tokens\": 75,\n    \"input_tokens_details\": {\n      \"cache_write_tokens\": 0,\n      \"cache_write_tokens_details\": {\n        \"ttl_12h_tokens\": 0,\n        \"ttl_30m_tokens\": 0\n      },\n      \"cached_tokens\": 0\n    },\n    \"output_tokens\": 22,\n    \"output_tokens_details\": {\n      \"reasoning_tokens\": 0\n    },\n    \"total_tokens\": 97\n  },\n  \"user\": null,\n  \"metadata\": {}\n}",
+  "request_hash_format": "compact-json-utf8",
+  "response_bytes": 4334
+}
