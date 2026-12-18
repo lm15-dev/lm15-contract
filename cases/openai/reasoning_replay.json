@@ -57,7 +57,8 @@
             "required": [
               "n"
             ]
-          }
+          },
+          "strict": false
         }
       ],
       "reasoning": {
@@ -83,7 +84,7 @@
   "provenance": {
     "source": "live-capture",
     "date": "2026-09-02",
-    "evidence": "api.openai.com turn 1 2026-09-02T12:51:13Z (request sha256 d75a27640d043c5a, body 2026-09-02T12-51-13Z.turn1.txt kept beside the pinned one): gpt-5.4-mini, effort high, store=false → a reasoning item with encrypted_content (81 reasoning tokens) and a function_call. Turn 2 2026-09-02T12:51:14Z, request sha256 d40ff6e663df2a5e, HTTP 200: the reasoning item replayed as input[1] with its id, encrypted_content, and a required (empty) summary, then the function_call and function_call_output. Counter-evidence: the same item without `summary` → HTTP 400 missing_required_parameter input[1].summary (2026-09-02T12:52Z). Pinned body is turn 2; changes/2026-09-02-reasoning-design.md",
+    "evidence": "api.openai.com turn 1 2026-09-02T12:51:13Z (request sha256 d75a27640d043c5a, body 2026-09-02T12-51-13Z.turn1.txt kept beside the pinned one): gpt-5.4-mini, effort high, store=false → a reasoning item with encrypted_content (81 reasoning tokens) and a function_call. Turn 2 2026-09-02T12:51:14Z, request sha256 d40ff6e663df2a5e, HTTP 200: the reasoning item replayed as input[1] with its id, encrypted_content, and a required (empty) summary, then the function_call and function_call_output. Counter-evidence: the same item without `summary` → HTTP 400 missing_required_parameter input[1].summary (2026-09-02T12:52Z). Pinned body is turn 2; changes/2026-09-02-reasoning-design.md; differences from the sent wire: $.tools[*].strict — added strict: false per changes/2026-12-18-openai-responses-strict-tools.md (pinned body is from the original capture)",
     "captured_by": "lm15-python reference adapter (parse_response → build_request → live send)"
   },
   "canonical_request": {

@@ -39,7 +39,8 @@
             "required": [
               "city"
             ]
-          }
+          },
+          "strict": false
         }
       ]
     }
@@ -58,7 +59,7 @@
   "provenance": {
     "source": "live-capture",
     "date": "2026-09-02",
-    "evidence": "api.openai.com 2026-09-02T21-21-41Z, gpt-5.4-mini, HTTP 200, streamed; adapter-built wire; the first frame that carries the call (line 1) also carries its name (line 1) — review probe 7, changes/2026-09-02-review-live-probes.md"
+    "evidence": "api.openai.com 2026-09-02T21-21-41Z, gpt-5.4-mini, HTTP 200, streamed; adapter-built wire; the first frame that carries the call (line 1) also carries its name (line 1) — review probe 7, changes/2026-09-02-review-live-probes.md; differences from the sent wire: $.tools[*].strict — added strict: false per changes/2026-12-18-openai-responses-strict-tools.md (pinned body is from the original capture)"
   },
   "canonical_request": {
     "model": "gpt-5.4-mini",
